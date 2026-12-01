@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.httr-oauth
+.DS_Store
+.quarto
+# Raw IPUMS data (not distributable - do not commit)
+*.dat
+*.dat.gz
+*.dta
+*.rds
+data/*
+!data/README.md

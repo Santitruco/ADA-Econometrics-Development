@@ -1,0 +1,19 @@
+Data Science Project (R)
+Title: Life with Disability: How has the implementation of the Americans with Disabilities Act (ADA) improved the quality of life for disabled Americans across three measurements? 
+Roadmap:
+1. We need the Data from the sources in the proposal.
+1.1 Cleaned, merged, etc.
+1.2 The sources are:
+  1United Nations Development Programme. (n.d.). Human Development Index (HDI). Human Development Reports. Retrieved November 4, 2026, from https://hdr.undp.org/data-center/human-development-index 
+  2IPUMS CPS (Version 12.0) [Data set]. IPUMS. https://doi.org/10.18128/D030.V12.0. https://cps.ipums.org/cps-action/variables/group 
+  3IPUMS USA (Version 15.0) [Data set]. IPUMS. https://doi.org/10.18128/D010.V15.0. https://usa.ipums.org/usa-action/variables/group 
+  4Cornell University Yang-Tan Institute on Employment and Disability. (n.d.). 1 [Data set]. Retrieved November 4, 2026, from https://www.disabilitystatistics.org/acs-custom  
+  5Blewett, L. A., Rivera Drew, J. A., King, M. L., Williams, K. C. W., Backman, D., Chen, A., & Richards, S. (2024). IPUMS Health Surveys: National Health Interview Survey (Version 7.4) [Data set]. IPUMS. https://doi.org/10.18128/D070.V7.4. https://nhis.ipums.org/nhis-action/variables/group 
+2. 3 metrics: Income, Education, Health
+IDEA: Everyone should be an expert on one of these, explain the mechanisms and present day of.
+  2.1. Santiago - Earnings; Thonyta - Education; Zack - Health; David - wherever
+3. Structural break and analysis for each metric + visualizations.
+3.1 Iterate if necessary, might end up being the case that we find NO structural break, still need to explain why and include failure.
+4. Compile 3 different analyses and visuals into report and presentation, alongside a hollistic interpretation.
+5. Submit Code, Report, and Presentation on Dec 9th.
+

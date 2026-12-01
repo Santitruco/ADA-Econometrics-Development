@@ -12,3 +12,5 @@ list.files(proj_dir)
 
 ddi <- read_ipums_ddi(file.path(proj_dir, "cps_00001.xml"))
 cps <- read_ipums_micro(ddi, data_file = file.path(proj_dir, "cps_00001.dat"))
+
+#Chow test 

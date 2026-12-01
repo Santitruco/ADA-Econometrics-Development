@@ -3,4 +3,5 @@
 *.dat.gz
 *.dta
 *.rds
-data/
+data/*
+!data/README.md

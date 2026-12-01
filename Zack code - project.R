@@ -1,3 +1,7 @@
-# hello santiago
+library(tidyr)
+library(dplyr)
+library(ggplot2)
+install.packages("ipumsr")
+library(ipumsr)
 
-# hello
+# test 

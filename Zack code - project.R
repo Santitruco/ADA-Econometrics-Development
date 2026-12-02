@@ -83,6 +83,21 @@ analysis <- analysis |>
     died_10yr = as.integer(MORTSTAT == 1 & !is.na(MORTDODY) & MORTDODY <= YEAR + 10)
   )
 
-# time variable for pre and post break
+# time variable for pre and post break, and fully cleaned dataset for use
 analysis <- analysis |>
   mutate(t = YEAR - 1992)
+
+# next step is to account for sample characteristics, since NHIS sample is a multi-stage
+# sample we want to keep standard errors and weights correct
+# psu = primary sampling unit
+# using the cleaned data
+
+install.packages("survey")
+library(survey)
+options(survey.lonely.psu = "adjust")
+des <- svydesign(ids = ~PSU, strata = ~interaction(YEAR, STRATA),
+                 weights = ~MORTWT, nest = TRUE, data = analysis)
+
+des_wa <- subset(des, age_c <= 64)
+m_yearly <- svyglm(died_10yr ~ disabled * factor(YEAR) + age_group + female + race + hispanic,
+                   design = des_wa)

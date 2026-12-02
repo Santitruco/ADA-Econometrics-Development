@@ -1,7 +1,7 @@
 library(tidyr)
 library(dplyr)
 library(ggplot2)
-install.packages("ipumsr")
+#install.packages("ipumsr")
 library(ipumsr)
 
 # test 
@@ -42,7 +42,7 @@ data |>
   summarize(share_disabled = weighted.mean(disabled, PERWEIGHT)) |>
   print(n = 23)
 
-install.packages("haven")
+#install.packages("haven")
 library(haven)
 
 analysis <- data |>
@@ -92,7 +92,7 @@ analysis <- analysis |>
 # psu = primary sampling unit
 # using the cleaned data
 
-install.packages("survey")
+#install.packages("survey")
 library(survey)
 options(survey.lonely.psu = "adjust")
 des <- svydesign(ids = ~PSU, strata = ~interaction(YEAR, STRATA),

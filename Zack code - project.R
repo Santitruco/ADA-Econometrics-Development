@@ -101,3 +101,24 @@ des <- svydesign(ids = ~PSU, strata = ~interaction(YEAR, STRATA),
 des_wa <- subset(des, age_c <= 64)
 m_yearly <- svyglm(died_10yr ~ disabled * factor(YEAR) + age_group + female + race + hispanic,
                    design = des_wa)
+m_gaps <- svyglm(died_10yr ~ factor(YEAR) + factor(YEAR):disabled + age_group + female + race + hispanic,
+                 design = des_wa)
+cf <- coef(summary(m_gaps))
+rows <- grep(":disabled", rownames(cf))
+gaps <- data.frame(
+  YEAR = as.numeric(sub("factor\\(YEAR\\)(\\d{4}):disabled", "\\1", rownames(cf)[rows])),
+  gap = cf[rows, "Estimate"],
+  se = cf[rows, "Std. Error"]
+)
+gaps
+
+
+# main structural break model
+
+m_break <- svyglm(died_10yr ~ disabled * post_ADA * t + redesign + disabled:redesign + age_group + female +
+                    race + hispanic,
+                  design = des_wa)
+
+# summary statistics for regression
+summary(m_break)
+

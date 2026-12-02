@@ -41,3 +41,48 @@ data |>
   group_by(YEAR) |>
   summarize(share_disabled = weighted.mean(disabled, PERWEIGHT)) |>
   print(n = 23)
+
+install.packages("haven")
+library(haven)
+
+analysis <- data |>
+  zap_labels() |>
+  filter(
+    MORTELIG == 1,
+    !is.na(disabled),
+    YEAR != 1991,
+    MORTWT > 0
+  ) |>
+  select(YEAR, STRATA, PSU, MORTWT, AGE, SEX, RACEA, HISPETH, EDUCREC1, disabled, post_ADA, 
+         redesign, MORTSTAT, MORTDODY)
+
+# create age groups and controls for demo variables
+analysis <- analysis |>
+  mutate(
+    age_c = pmin(AGE, 85),
+    age_group = cut(age_c, breaks = c(17, 24, 34, 44, 54, 64, 74, 85),
+                    labels = c("18-24", "25-34", "35-44", "45-54", "55-64", "65-74", "75+")),
+    female = as.integer(SEX == 2),
+    race = case_when(
+      RACEA == 100 ~ "White",
+      RACEA == 200 ~ "Black",
+      RACEA >= 900 ~ NA_character_,
+      TRUE ~ "Other"
+    ),
+    hispanic = case_when(
+      HISPETH == 10 ~ 0,
+      HISPETH %in% 20:70 ~ 1,
+      TRUE ~ NA_real_
+    )
+  )
+
+# 
+analysis <- analysis |>
+  mutate(
+    MORTDODY = na_if(MORTDODY, 9999),
+    died_10yr = as.integer(MORTSTAT == 1 & !is.na(MORTDODY) & MORTDODY <= YEAR + 10)
+  )
+
+# time variable for pre and post break
+analysis <- analysis |>
+  mutate(t = YEAR - 1992)

@@ -122,3 +122,4 @@ m_break <- svyglm(died_10yr ~ disabled * post_ADA * t + redesign + disabled:rede
 # summary statistics for regression
 summary(m_break)
 
+# joint test for both ADA terms

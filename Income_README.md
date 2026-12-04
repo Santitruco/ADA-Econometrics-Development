@@ -1,89 +1,54 @@
 # Income analysis — David Ndungu
 
-This is the income portion of the group's ADA project. It uses repeated cross-sections of IPUMS CPS ASEC data to compare annual earnings among civilian adults aged 25–64 with and without a work-limiting disability. This is not in any way related or change the educatiaon or health analysis.
+This part of the project asks whether the earnings gap between people with and without a work-limiting disability changed around 1992. I use IPUMS CPS ASEC data and compare civilian adults aged 25–64. The work here covers income; the group's education and health analyses are separate.
 
-## Measures and sample
+## Running the R script
 
-- **Main outcome:** annual earnings = `INCWAGE + INCBUS + INCFARM`.
-- **Other outcomes:** wage/salary income, total personal income, weighted median earnings, mean earnings among positive earners, and the percentage with positive earnings.
-- **Price adjustment:** annual CPI-U, US city average, all items; amounts are converted to 2008 dollars. The BLS historical annual-average series is embedded, so a run does not depend on a live inflation-data download. The source reports values to one decimal through 2006 and three decimals thereafter.
-- **Population:** civilians aged 25–64 at interview, positive `ASECWT`, valid sex and employment-status codes. Unemployed people and people outside the labour force remain included.
-- **Disability:** `DISABWRK = 2` versus `DISABWRK = 1`. Code 0 and missing values are not classified as non-disabled. This measures work limitation, not all disabilities or legal ADA eligibility.
-- **Missing values:** NIU/missing monetary codes are removed. Genuine zeros and negative business/farm earnings are retained. A missing earnings component is not silently replaced by zero.
-- **Weights:** use `ASECWT`; the IPUMS reader applies the codebook's decimal scaling.
-- **Composition adjustment:** hold five-year age-band/sex composition fixed at the combined 1988 population (16 cells). This is direct standardization, not tracking the same people over time.
+Open `ADA-Econometrics-Development.Rproj` in RStudio. Keep `David_Income_Analysis.R` and `davidcodebook.xml` in the project folder. Put the downloaded `cps_00001.dat.gz` in a local folder called `data/raw/`. The uncompressed `.dat` file also works. Each member should obtain the data through IPUMS; do not upload the microdata to this public repository.
 
-## The dates need careful interpretation
+Run these commands in the R console:
 
-| Item | Available period |
-|---|---|
-| Downloaded survey years | 1986–2008 |
-| Earnings reference years | 1985–2007 |
-| Survey years with usable work-disability comparisons | 1988–2008 |
-| Earnings years for those comparisons | 1987–2007 |
-| Main model's pre period | 1987–1990 earnings |
-| Main model's omitted transition | 1991 earnings |
-| Main model's post period | 1992–2007 earnings |
-
-ASEC annual income concerns the **previous calendar year**. The model therefore uses `income_year = YEAR - 1`, not survey year, for the break and inflation adjustment. A sensitivity model also omits 1992 because it is a partial implementation year. Both models retain the break's time origin at 1992.
-
-The 1986–1987 survey observations are retained in the overall income summaries but cannot be used to classify work disability. No missing disability values are imputed. To include earnings earned in calendar 2008, obtain the 2009 ASEC with matching variables; the current script deliberately does not pretend that 2008 survey income was earned in 2008.
-
-Disability, age and sex are measured at interview, after the income reference year. They are not retrospective measures of the respondent's characteristics throughout the earnings year.
-
-## Structural-break model
-
-First estimate the weighted annual earnings mean for each disability group. Standardize age/sex composition, then calculate:
-
-`gap = mean earnings with work disability - mean earnings without work disability`.
-
-A negative value means lower earnings in the work-disability group. The main regression is:
-
-```text
-gap = intercept + b1*time + b2*post + b3*time*post + error
+```r
+install.packages(c("ipumsr", "dplyr", "ggplot2", "sandwich")) # once
+source("David_Income_Analysis.R")
 ```
 
-Here `time = income_year - 1992`, and `post = 1` from earnings year 1992. This is a comparative interrupted time series in the group gap; it tests whether the gap's level or trend changes around the specified date. Unlike a raw before/after comparison, it allows different pre/post trends.
+If you keep the data elsewhere, set its location before running the script:
 
-- `post`: fitted level change in the gap at the break, measured in 2008 dollars.
-- `t:post`: change in the annual trend of the gap, measured in 2008 dollars per year.
-- A negative break term implies a widening disadvantage at that point; a positive one implies a narrowing gap, holding the fitted trend structure fixed.
-- The joint test asks whether both break terms are zero. It is a HAC-robust Wald/F approximation rather than the classical homoskedastic Chow test.
-- Additional models examine the unadjusted earnings gap, standardized wages, standardized total income, and the full-year sensitivity.
+```r
+Sys.setenv(ADA_CPS_DATA = "C:/your-folder/cps_00001.dat.gz")
+Sys.setenv(ADA_CPS_DDI = "C:/your-folder/davidcodebook.xml")
+source("David_Income_Analysis.R")
+```
 
-Do not select a new break date simply because the planned test is insignificant. An exploratory unknown-break analysis would need to be labelled separately and account for searching across dates.
+Replace these example paths with the locations on your own computer. The script saves two figures and one results table in `outputs/income/`. It does not save individual records, session information or run notes.
 
-## Outputs
+## Data and method
 
-The script creates `outputs/income/` containing:
+Annual earnings are the sum of wages, non-farm business income and farm income: `INCWAGE + INCBUS + INCFARM`. I remove the special codes for missing or inapplicable income, but keep genuine zeros and business losses. Both disability groups include people who are not employed. I use the person weight `ASECWT` and convert earnings to 2008 dollars with the BLS annual CPI-U series [1, 2]. The R script includes the CPI values, so they do not need to be downloaded each time.
 
-| Output | Purpose |
+The extract contains survey years 1986–2008. However, `DISABWRK` starts in 1988, and annual income refers to the previous calendar year. The disability comparison therefore covers surveys from 1988–2008 and earnings from 1987–2007. We cannot classify work disability in the 1986–1987 surveys with this variable. Earnings earned in 2008 would require the 2009 ASEC. No missing disability values are treated as “no disability.”
+
+To make the groups more comparable, I calculate average earnings within five-year age bands and sex categories, then give every year and group the combined 1988 age and sex composition. This prevents changes in those characteristics from explaining the earnings gap by themselves. It does not make the groups identical in every other respect.
+
+I calculate the gap as average earnings with a work-limiting disability minus average earnings without one. I then fit a structural-break model that allows the gap's level and trend to change in 1992. Income year 1991 is left out of the model. A second version also leaves out 1992, which was a partial implementation year. The time variable is centred on 1992 in both versions.
+
+The model uses Newey–West standard errors with lag 1 to allow correlation between observations in the annual series. The confidence intervals and p-values are approximate. There are only four pre-period years, and the omitted year leaves a gap in the time series. The extract also lacks the information needed for full CPS survey-design standard errors. These limits should remain in the report.
+
+## Files to use
+
+| File | Purpose |
 |---|---|
-| `sample_flow.csv`, `data_audit_by_year.csv` | Record counts, exclusions and missing/zero/negative earnings |
-| `overall_income_by_year.csv` | Overall income summaries, including 1986–1987 surveys |
-| `income_by_year_disability.csv` | Weighted summaries by year and disability group |
-| `age_sex_standardized_income.csv` | Means at fixed age/sex composition |
-| `annual_disability_income_gaps.csv` | Annual earnings, wage and total-income gaps |
-| `pre_post_descriptive_summary.csv` | Equal-year averages within each period and group |
-| `structural_break_coefficients.csv` | Coefficients, approximate HAC standard errors and intervals |
-| `joint_break_tests.csv` | Joint level-and-trend break tests |
-| `main_model_fitted_gaps.csv` | Observed gaps and fitted main-model values |
-| Four numbered PNG figures | Raw/standardized earnings, positive earnings and fitted gap |
-| `cpi_u_reference.csv`, `run_notes.txt`, `session_info.txt` | Sources, choices and reproducibility information |
+| `David_Income_Analysis.R` | Read and clean the data, estimate the model and make the figures |
+| `Income_Findings.md` | Short methods, results and discussion for the income section |
+| `outputs/income/figure_1_earnings.svg` | Figure 1: adjusted earnings for both groups |
+| `outputs/income/figure_2_earnings_gap.svg` | Figure 2: the earnings gap and fitted trends |
+| `outputs/income/income_results.csv` | Table 1: model estimates and the joint break tests |
 
-Only aggregate tables and figures are exported. The script never saves cleaned person-level records. The group's existing `.gitignore` protects local data files.
-
-## Interpretation limits for the report
-
-There are only four pre-period annual observations in the main model. Standard errors use Newey–West HAC with lag 1 on the observed annual series and approximate t/F reference distributions. They are exploratory and do not reproduce full CPS survey-design uncertainty; full design or replicate-weight information is not present in the extract. Omitting a year also means adjacent observations across that omission are not one calendar year apart.
-
-A break cannot by itself prove an ADA effect. Consider the early-1990s recession, CPS questionnaire/methodology changes, income topcoding, changing composition of the work-disability group and the mismatch between interview disability and prior-year income. Disability identification is itself tied to work capacity. The main model adjusts age and sex, not every possible confounder. It omits employment and education controls because these may be pathways affecting earnings; the 1992 education redesign is another reason not to insert education mechanically.
-
-Earnings across all eligible adults capture both participation and earnings conditional on working. This is not an hourly-wage analysis and is not a household living-standard index. `INCTOT` includes non-earnings income and is reported separately. No composite HDI is calculated.
+The SVG files are small vector figures suitable for viewing on GitHub and placing in the report or slides.
 
 ## Sources
 
-- IPUMS CPS extract metadata: `davidcodebook.xml` / original `cps_00001.xml`, extracted 1 December 2026. DOI and version are recorded in that file; use the matching IPUMS-generated citation.
-- [INCWAGE](https://cps.ipums.org/cps-action/variables/INCWAGE), [INCBUS](https://cps.ipums.org/cps-action/variables/INCBUS), [INCFARM](https://cps.ipums.org/cps-action/variables/INCFARM), [INCTOT](https://cps.ipums.org/cps-action/variables/INCTOT).
-- [DISABWRK](https://cps.ipums.org/cps-action/variables/DISABWRK) and [ASECWT](https://cps.ipums.org/cps-action/variables/ASECWT).
-- [BLS historical annual CPI-U table](https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202402.pdf), annual averages on page 4.
+[1] IPUMS. (2026). *IPUMS CPS, Version 14.0* [Data set]. University of Minnesota. https://doi.org/10.18128/D030.V14.0. Extract created 1 December 2026; see `davidcodebook.xml`. Variable definitions: [earnings](https://cps.ipums.org/cps-action/variables/INCWAGE), [business income](https://cps.ipums.org/cps-action/variables/INCBUS), [farm income](https://cps.ipums.org/cps-action/variables/INCFARM), [work disability](https://cps.ipums.org/cps-action/variables/DISABWRK) and [person weights](https://cps.ipums.org/cps-action/variables/ASECWT).
+
+[2] U.S. Bureau of Labor Statistics. (2024). *Historical Consumer Price Index for All Urban Consumers: U.S. city average, all items*. Annual averages, page 4. https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202402.pdf. This table reports values to one decimal through 2006 and three decimals from 2007.

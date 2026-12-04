@@ -1,0 +1,24 @@
+David Ndungu — income analysis run
+Run time: 2026-12-03 23:53:07.08119
+Codebook: cps_00001.xml
+Data: cps_00001.dat.gz
+Population: civilian adults age 25–64, positive ASECWT; both disability groups.
+Main outcome: INCWAGE + INCBUS + INCFARM, in 2008 CPI-U dollars.
+Zero earnings and negative business/farm earnings are retained.
+Available survey years: 1986–2008; income years: 1985–2007.
+Disability comparison: survey 1988–2008; income 1987–2007.
+1986–1987 survey records contribute only to overall summaries.
+Main model: income years <=1990 versus >=1992; income year 1991 omitted.
+1992 may mix pre/post exposure; full-year sensitivity also omits 1992.
+Disability is measured at interview, after the income reference year.
+Age and sex are also interview characteristics, not prior-year measures.
+Standardization uses fixed combined 1988 five-year-age-band/sex weights.
+The 1992 education redesign does not directly enter the main model.
+Main model uses 20 annual gaps and only four pre-period observations.
+HAC lag 1 and t/F reference distributions give exploratory approximate inference.
+The extract lacks full survey-design/replicate-weight variables; these are not full design-based SEs.
+Possible confounders: recessions, CPS redesign, income topcoding and changing disability composition.
+A structural break is not sufficient to establish a causal ADA effect.
+This is an income outcome analysis, not an HDI calculation or a wage-rate model.
+The extract does not contain income earned in calendar 2008; that requires ASEC 2009.
+Only aggregate outputs are saved; raw/cleaned microdata are never exported.

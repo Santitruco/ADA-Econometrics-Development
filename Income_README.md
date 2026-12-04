@@ -1,32 +1,6 @@
 # Income analysis — David Ndungu
 
-This is the income portion of the group's ADA project. It uses repeated cross-sections of IPUMS CPS ASEC data to compare annual earnings among civilian adults aged 25–64 with and without a work-limiting disability. It does not change the group's education or health scripts.
-
-## Run in RStudio
-
-1. Open `ADA-Econometrics-Development.Rproj`.
-2. Put `David_Income_Analysis.R` in the project root, alongside the existing `davidcodebook.xml`.
-3. Create a local `data/raw/` folder and put `cps_00001.dat.gz` there. The uncompressed `.dat` file also works. Do not upload either to GitHub.
-4. In the R console, run:
-
-```r
-install.packages(c("ipumsr", "sandwich")) # only needed once
-source("David_Income_Analysis.R")
-```
-
-The script also recognises the original codebook name `cps_00001.xml`. Renaming an XML codebook does not change its internal data-file reference; the script passes the data path explicitly.
-
-If the files are elsewhere, set their locations before running:
-
-```r
-Sys.setenv(
-  ADA_CPS_DDI = "C:/your-folder/davidcodebook.xml",
-  ADA_CPS_DATA = "C:/your-folder/cps_00001.dat.gz"
-)
-source("David_Income_Analysis.R")
-```
-
-Paths above are examples to replace with your own. No personal absolute paths are built into the script. All analysis, tables and plots are produced in R. A run may take a few minutes because the original file contains approximately 3.9 million records.
+This is the income portion of the group's ADA project. It uses repeated cross-sections of IPUMS CPS ASEC data to compare annual earnings among civilian adults aged 25–64 with and without a work-limiting disability. This is not in any way related or change the educatiaon or health analysis.
 
 ## Measures and sample
 

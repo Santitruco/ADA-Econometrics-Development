@@ -1,0 +1,6 @@
+"model","test","F_approx","numerator_df","denominator_df","p_value_approx"
+"Main: age/sex standardized earnings gap","No level or slope break in disability gap",39.2439060544547,2,16,6.76010619032987e-07
+"Unadjusted earnings gap","No level or slope break in disability gap",21.1592319281301,2,16,3.21004598750978e-05
+"Age/sex standardized wage gap","No level or slope break in disability gap",26.5967631170105,2,16,8.174028584635e-06
+"Age/sex standardized total income gap","No level or slope break in disability gap",34.0841094439696,2,16,1.70519780556603e-06
+"Full-year sensitivity: omit 1991 and 1992","No level or slope break in disability gap",41.0615368866861,2,15,8.23694760420708e-07

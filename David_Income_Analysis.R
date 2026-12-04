@@ -260,7 +260,7 @@ save_csv(period_summary, "pre_post_descriptive_summary.csv")
 colors <- c("#2563A6", "#C35A2A")
 draw_groups <- function(variable, ylab, name, multiplier = 1) {
   png(file.path(out_dir, name), width = 1800, height = 1100, res = 170)
-  par(mar = c(5, 5, 4, 1))
+  par(mar = c(7, 5, 4, 1))
   yr <- range(annual[[variable]] * multiplier, finite = TRUE)
   plot(range(annual$income_year), yr, type = "n", xlab = "Income year (survey year minus one)",
        ylab = ylab, main = "Income outcomes by work-disability status")
@@ -270,7 +270,8 @@ draw_groups <- function(variable, ylab, name, multiplier = 1) {
     lines(z$income_year, z[[variable]] * multiplier, type = "o", pch = 16,
           col = colors[g + 1], lwd = 2)
   }
-  legend("topleft", legend = c("No work-limiting disability", "Work-limiting disability"),
+  legend("bottom", inset = c(0, -0.27), xpd = NA, horiz = TRUE,
+         legend = c("No work-limiting disability", "Work-limiting disability"),
          col = colors, lty = 1, pch = 16, bty = "n", cex = 0.85)
   dev.off()
 }
@@ -280,7 +281,7 @@ draw_groups("standardized_earnings", "Age/sex standardized earnings (2008 dollar
 draw_groups("share_positive_earnings", "Adults with positive annual earnings (%)",
             "03_positive_earnings.png", 100)
 png(file.path(out_dir, "04_gap_structural_break.png"), width = 1800, height = 1100, res = 170)
-par(mar = c(5, 5, 4, 1))
+par(mar = c(7, 5, 4, 1))
 plot(gaps$income_year, gaps$standardized_gap, type = "o", pch = 16, col = "#2563A6",
      ylim = range(c(gaps$standardized_gap, models[[1]]$fitted$fitted_gap)),
      xlab = "Income year", ylab = "Disabled minus non-disabled earnings (2008 dollars)",
@@ -290,8 +291,9 @@ for (p in 0:1) {
   z <- subset(models[[1]]$fitted, post == p)
   lines(z$income_year, z$fitted_gap, col = "#C35A2A", lwd = 3)
 }
-legend("bottomleft", c("Observed gap", "Fitted segmented trend"),
-       col = c("#2563A6", "#C35A2A"), lty = 1, bty = "n")
+legend("bottom", inset = c(0, -0.27), xpd = NA, horiz = TRUE,
+       legend = c("Observed gap", "Fitted segmented trend"),
+       col = c("#2563A6", "#C35A2A"), lty = 1, bty = "n", cex = 0.85)
 dev.off()
 
 # 8. Record the run and interpretation limits --------------------------------

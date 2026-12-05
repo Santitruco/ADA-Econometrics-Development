@@ -150,7 +150,7 @@ print(results, width = Inf)
 # ---------------------------------------------------------------------------
 # 5. FIGURES AND TABLE
 # ---------------------------------------------------------------------------
-dir.create("outputs/education", recursive = TRUE, showWarnings = FALSE)
+dir.create("outputs/T_education", recursive = TRUE, showWarnings = FALSE)
 
 # Figure 1: attainment by group (high school diploma)
 fig1 <- series |>
@@ -173,7 +173,7 @@ fig2 <- ggplot(d, aes(YEAR, gap_hs)) +
        x = "Survey year", y = "Gap in percentage points (disabled minus non-disabled)") +
   theme_minimal()
 
-ggsave("outputs/education/figure_1_hs_by_group.png", fig1, width = 8, height = 5, dpi = 300)
-ggsave("outputs/education/figure_2_hs_gap.png", fig2, width = 8, height = 5, dpi = 300)
-write.csv(results, "outputs/education/education_results.csv", row.names = FALSE)
-write.csv(series_wide, "outputs/education/education_series.csv", row.names = FALSE)
+ggsave("outputs/T_education/figure_1_hs_by_group.png", fig1, width = 8, height = 5, dpi = 300)
+ggsave("outputs/T_education/figure_2_hs_gap.png", fig2, width = 8, height = 5, dpi = 300)
+write.csv(results, "outputs/T_education/education_results.csv", row.names = FALSE)
+write.csv(series_wide, "outputs/T_education/education_series.csv", row.names = FALSE)

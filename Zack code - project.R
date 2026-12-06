@@ -15,7 +15,7 @@ data <- read_ipums_micro(ddi, data_file = "ADA_health.dat")
 
 ipums_var_info(data)
 
-view(data)
+#view(data)
 
 # LATOTAL and LANY are both disability variables -- must combine them into one
 # Different variables comes out of a redesign to the survey in 1997
@@ -101,8 +101,6 @@ des <- svydesign(ids = ~PSU, strata = ~interaction(YEAR, STRATA),
                  weights = ~MORTWT, nest = TRUE, data = analysis)
 
 des_wa <- subset(des, age_c <= 64)
-m_yearly <- svyglm(died_10yr ~ disabled * factor(YEAR) + age_group + female + race + hispanic,
-                   design = des_wa)
 m_gaps <- svyglm(died_10yr ~ factor(YEAR) + factor(YEAR):disabled + age_group + female + race + hispanic,
                  design = des_wa)
 cf <- coef(summary(m_gaps))
@@ -139,7 +137,7 @@ gaps$YEAR[breakpoints(fs)$breakpoints]
 
 
 # robustness checks
-# changing design from 10 years to 5 years to account for pre-ADA respondents windows' overlapping with the ADA
+# changing mortality window from 10 years to 5 years to account for pre-ADA respondents windows' overlapping with the ADA
 # and including all adults, whether impacted by ADA or not
 des <- update(des, died_5yr = as.integer(MORTSTAT == 1 & !is.na(MORTDODY) & MORTDODY <= YEAR + 5))
 des_wa <- subset(des, age_c <= 64)

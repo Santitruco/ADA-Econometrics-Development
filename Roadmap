@@ -11,9 +11,10 @@ Roadmap:
   5Blewett, L. A., Rivera Drew, J. A., King, M. L., Williams, K. C. W., Backman, D., Chen, A., & Richards, S. (2024). IPUMS Health Surveys: National Health Interview Survey (Version 7.4) [Data set]. IPUMS. https://doi.org/10.18128/D070.V7.4. https://nhis.ipums.org/nhis-action/variables/group 
 2. 3 metrics: Income, Education, Health
 IDEA: Everyone should be an expert on one of these, explain the mechanisms and present day of.
-  2.1. Santiago - Education; Thonyta - Education; Zack - Health; David - Earnings
+  2.1. Thonyta - Education; Zack - Health; David - Earnings
 3. Structural break and analysis for each metric + visualizations.
 3.1 Iterate if necessary, might end up being the case that we find NO structural break, still need to explain why and include failure.
-4. Compile 3 different analyses and visuals into report and presentation, alongside a holistic interpretation.
+4. Compile 3 different analyses and visuals into report and presentation, alongside a holistic interpretation. 
+  4.1 Santiago constructed the HDI that aggregated all 3 and project relevant DDI.
 5. Submit Code, Report, and Presentation on Dec 9th.
 

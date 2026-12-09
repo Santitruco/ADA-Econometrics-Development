@@ -45,6 +45,7 @@
 
 library(dplyr)
 library(ggplot2)
+library(sandwich)   
 
 # ---- 0. Settings --------------------------------------------------------------------
 if (!dir.exists("development_synthesis")) stop("Run from the repo root (see the header).")
@@ -206,6 +207,24 @@ table2 <- rbind(sens("Main"),
   sens("Aggregation: arithmetic mean", agg = "arithmetic"),
   sens("Timing: survey-year rows", d = survey_rows))
 
+library(sandwich)   # add beside library(dplyr) and library(ggplot2) at the top
+
+# ---- 4b. Break test on ln DDI at 1992 -----------------------------------------------
+# Same fixed-break model as David's and Thonyta's: ln DDI on a trend, a post-1992 level
+# change and a post-1992 trend change, 1991 omitted, Newey-West errors (lag 1).
+# H0: no change at 1992 (level change = 0 and trend change = 0), joint Wald F test.
+bt <- data.frame(y = log(annual$ddi), t = annual$year - 1992,
+                 post = as.integer(annual$year >= 1992))[annual$year != 1991, ]
+m_brk <- lm(y ~ t + post + t:post, data = bt)
+V_brk <- NeweyWest(m_brk, lag = 1, prewhite = FALSE, adjust = TRUE)
+b_brk <- coef(m_brk)[c("post", "t:post")]
+F_brk <- as.numeric(t(b_brk) %*% solve(V_brk[names(b_brk), names(b_brk)], b_brk)) / 2
+p_brk <- pf(F_brk, 2, df.residual(m_brk), lower.tail = FALSE)
+cat(sprintf("Break test on ln DDI at 1992: F(2, %d) = %.2f, p = %.2f. %s\n",
+            df.residual(m_brk), F_brk, p_brk,
+            if (p_brk < 0.05) "Reject the null of no change at 1992 (5% level)."
+            else "Fail to reject the null of no change at 1992 (5% level)."))
+                       
 # ---- 5. Figures (David's style: dashed line at 1992, yellow shading for 1991) -----------
 cols <- setNames(c("#2a78d6", "#eb6834", "#1baf7a"), dim_lab)
 x_lab <- "Calendar year (earnings year for income; survey year for education and health)"

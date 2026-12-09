@@ -15,7 +15,7 @@ None of the teammates' scripts are changed.
 ## How to run
 
 ```r
-install.packages(c("dplyr", "tidyr", "ggplot2", "ipumsr"))
+install.packages(c("dplyr", "tidyr", "ggplot2", "ipumsr","sandwich"))
 ```
 
 From the repo root:
